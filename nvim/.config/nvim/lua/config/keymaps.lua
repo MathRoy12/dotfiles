@@ -7,3 +7,6 @@ vim.keymap.set("n", "<C-k>", "<C-w><C-k>", { desc = "Move focus to the upper win
 vim.keymap.set({ "n", "v", "i" }, "<C-s>", function()
 	vim.cmd("wa")
 end, { desc = "save" })
+
+-- Appuyer sur Échap pour effacer le highlight après une recherche
+vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>")

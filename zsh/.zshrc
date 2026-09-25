@@ -28,8 +28,10 @@ alias ls='exa -lah'
 
 eval "$(zoxide init zsh --cmd cd)"
 
-export PATH="/home/mathieu/.cargo/bin: $PATH"
-export PATH="/home/mathieu/dotfiles/bin: $PATH"
+export PATH="/home/mathieu/.cargo/bin:$PATH"
+export PATH="/home/mathieu/dotfiles/bin:$PATH"
+export PATH="/home/mathieu/.dotnet/tools:$PATH"
+export PATH="./:$PATH"
 
 ZINIT_HOME="${XDG_DATA_HOME:-${HOME}/.local/share}/zinit/zinit.git"
 [ ! -d $ZINIT_HOME ] && mkdir -p "$(dirname $ZINIT_HOME)"
@@ -42,8 +44,7 @@ zinit light zsh-users/zsh-autosuggestions
 
 autoload -U compinit && compinit
 
+export PATH="/home/mathieu/.cmake-deps/ninja/linux/x64:$PATH" # Added by JetBrains IDE
 
-# If tmux is installed and we're not in a tmux session, start one
-if command -v tmux &>/dev/null && [ -z "$TMUX" ]; then
-    tmux attach || tmux new
-fi
+# Unity CLI
+case ":${PATH}:" in *:"$HOME/.local/bin":*) ;; *) export PATH="$HOME/.local/bin:$PATH" ;; esac

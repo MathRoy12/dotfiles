@@ -62,7 +62,21 @@ return {
 
 			clangd = {},
 
+			ts_ls = {},
+
 			zls = {},
+
+			rust_analyzer = {},
+
+			omnisharp = {
+				settings = {
+					formattingOptions = {
+						enableEditorConfigSupport = true,
+					},
+				},
+				enable_roslyn_analyzer = true,
+				organize_imports_on_format = false,
+			},
 
 			lua_ls = {
 				on_init = function(client)
