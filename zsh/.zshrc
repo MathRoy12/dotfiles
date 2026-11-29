@@ -48,3 +48,6 @@ export PATH="/home/mathieu/.cmake-deps/ninja/linux/x64:$PATH" # Added by JetBrai
 
 # Unity CLI
 case ":${PATH}:" in *:"$HOME/.local/bin":*) ;; *) export PATH="$HOME/.local/bin:$PATH" ;; esac
+
+# Vite+ bin (https://viteplus.dev)
+. "/home/mathieu/.config/vite-plus/env"

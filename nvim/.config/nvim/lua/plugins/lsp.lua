@@ -64,6 +64,8 @@ return {
 
 			ts_ls = {},
 
+			angularls = {},
+
 			zls = {},
 
 			rust_analyzer = {},

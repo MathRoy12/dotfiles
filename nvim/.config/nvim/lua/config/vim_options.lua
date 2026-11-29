@@ -23,6 +23,9 @@ vim.o.shiftwidth = 2
 
 vim.o.shell = "/bin/zsh -i"
 
+vim.cmd.colorscheme("catppuccin")
+vim.api.nvim_set_hl(0, "Normal", { bg = "none" })
+
 vim.diagnostic.config({
 	underline = true,
 	virtual_text = {
@@ -39,4 +42,12 @@ vim.diagnostic.config({
 			[vim.diagnostic.severity.INFO] = " ",
 		},
 	},
+})
+
+-- disabling insert mode when loosing focus
+vim.api.nvim_create_autocmd("FocusLost", {
+	pattern = "*",
+	callback = function()
+		vim.cmd("stopinsert")
+	end,
 })
